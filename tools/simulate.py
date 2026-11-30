@@ -1,5 +1,4 @@
-"""Fake sensor data on every stored MQTT topic, so the dashboard works before the hardware does.
-
+"""
     pip install paho-mqtt
     python tools/simulate.py [--host localhost] [--seconds 0]   # 0 = run forever
 """
@@ -26,7 +25,7 @@ while not args.seconds or time.time() - start < args.seconds:
                                 "tilt_deg": round(tilt, 1), "alarm": int(tilt > 15)})
     if tilt > 15:
         pub("parcelbox/gw/event", {"event": "theft_alarm"})
-    phase = step % 30  # every 60 s: a delivery
+    phase = step % 30
     present, locked, lid = int(phase in (2, 3)), int(not (ok and 4 <= phase <= 8)), int(ok and phase in (6, 7))
     pub("parcelbox/gw/slot", {"present": present})
     pub("parcelbox/node/lock", {"locked": locked})
