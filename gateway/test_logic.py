@@ -7,7 +7,6 @@ CFG = Config(full_pct=85, relock_seconds=30, vision_timeout=20)
 
 
 def feed(m, *timed_events):
-    """Feed (time, event) pairs; return the final machine and all actions in order."""
     actions = []
     for now, event in timed_events:
         m, out = step(m, event, now, CFG)
@@ -155,6 +154,6 @@ def test_alarm_rule():
     rest = (0.0, 0.0, 1.0)
     assert not is_alarm((0.0, 0.0, 1.0), rest, CFG)
     assert not is_alarm((0.1, 0.0, 1.0), rest, CFG)
-    assert is_alarm((0.5, 0.0, 0.87), rest, CFG)  # ~30 deg tilt at about 1 g
-    assert is_alarm((0.0, 0.0, 1.5), rest, CFG)  # lift: no tilt, 0.5 g extra
-    assert is_alarm((0.0, 0.0, 0.5), rest, CFG)  # drop
+    assert is_alarm((0.5, 0.0, 0.87), rest, CFG)
+    assert is_alarm((0.0, 0.0, 1.5), rest, CFG)
+    assert is_alarm((0.0, 0.0, 0.5), rest, CFG)

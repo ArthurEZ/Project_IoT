@@ -1,7 +1,3 @@
-"""Raspberry Pi gateway: reads lid, slot and MPU6050, talks MQTT, runs logic.step().
-
-Run `python gateway/gateway.py --check` to test the sensors without MQTT.
-"""
 import argparse
 import importlib
 import io
@@ -39,7 +35,6 @@ def need(module):
 
 
 def read_accel(bus):
-    """Read the MPU6050 acceleration as (ax, ay, az) in g."""
     bus.write_byte_data(MPU_ADDR, 0x6B, 0)  # PWR_MGMT_1 = 0 wakes the chip
     raw = bus.read_i2c_block_data(MPU_ADDR, 0x3B, 6)  # ACCEL_XOUT_H .. ACCEL_ZOUT_L
     ax, ay, az = struct.unpack(">hhh", bytes(raw))  # big-endian signed 16-bit
@@ -162,7 +157,6 @@ def run_gateway(camera_spec, cfg):
     last_sent = {}
 
     def publish_state(topic, key, payload, now):
-        """Publish when the state changed, and at least every PUBLISH_EVERY seconds."""
         prev = last_sent.get(topic)
         if prev is None or prev[0] != key or now - prev[1] >= PUBLISH_EVERY:
             publish_json(topic, payload)
@@ -208,7 +202,7 @@ def run_gateway(camera_spec, cfg):
                 accel = read_accel(bus)
             except OSError as e:
                 print(f"imu read failed: {e}", flush=True)
-                accel = baseline  # a loose wire must not look like theft, and must not stop lid/slot
+                accel = baseline
             alarm = is_alarm(accel, baseline, cfg)
             lid_open, present = not lid.is_active, slot.is_active
             publish_state("parcelbox/gw/lid", lid_open, {"open": int(lid_open)}, now)

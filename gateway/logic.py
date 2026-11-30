@@ -1,4 +1,3 @@
-"""Pure decision logic for the gateway: no hardware, no MQTT, no clock reads."""
 import math
 from dataclasses import dataclass, replace
 from typing import Literal
@@ -94,7 +93,6 @@ Action = Capture | Command | Event
 
 
 def step(m: Machine, event: Input, now: float, cfg: Config) -> tuple[Machine, list[Action]]:
-    """Feed one input; return the next machine and the actions to execute."""
     state = m.state
     match event:
         case Fill(pct):
