@@ -204,7 +204,11 @@ def run_gateway(camera_spec, cfg):
                 if event:
                     events.append(event)
 
-            accel = read_accel(bus)
+            try:
+                accel = read_accel(bus)
+            except OSError as e:
+                print(f"imu read failed: {e}", flush=True)
+                accel = baseline  # a loose wire must not look like theft, and must not stop lid/slot
             alarm = is_alarm(accel, baseline, cfg)
             lid_open, present = not lid.is_active, slot.is_active
             publish_state("parcelbox/gw/lid", lid_open, {"open": int(lid_open)}, now)
