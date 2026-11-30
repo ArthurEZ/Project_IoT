@@ -150,10 +150,21 @@ def test_tilt_deg_of_a_dead_sensor_is_zero_not_an_error():
     assert tilt_deg((0, 0, 0), (0, 0, 1)) == 0
 
 
-def test_alarm_rule():
-    rest = (0.0, 0.0, 1.0)
-    assert not is_alarm((0.0, 0.0, 1.0), rest, CFG)
-    assert not is_alarm((0.1, 0.0, 1.0), rest, CFG)
-    assert is_alarm((0.5, 0.0, 0.87), rest, CFG)
-    assert is_alarm((0.0, 0.0, 1.5), rest, CFG)
-    assert is_alarm((0.0, 0.0, 0.5), rest, CFG)
+REST = (0.0, 0.0, 1.0)
+
+
+def test_no_alarm_at_rest_or_small_nudge():
+    assert not is_alarm((0.0, 0.0, 1.0), REST, CFG)
+    assert not is_alarm((0.1, 0.0, 1.0), REST, CFG)
+
+
+def test_alarm_when_box_tilts():
+    assert is_alarm((0.5, 0.0, 0.87), REST, CFG)
+
+
+def test_alarm_when_box_is_lifted():
+    assert is_alarm((0.0, 0.0, 1.5), REST, CFG)
+
+
+def test_alarm_when_box_is_dropped():
+    assert is_alarm((0.0, 0.0, 0.5), REST, CFG)

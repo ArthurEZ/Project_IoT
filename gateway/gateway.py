@@ -202,22 +202,24 @@ def run_gateway(camera_spec, cfg):
                 accel = read_accel(bus)
             except OSError as e:
                 print(f"imu read failed: {e}", flush=True)
-                accel = baseline
-            alarm = is_alarm(accel, baseline, cfg)
+                accel = None
             lid_open, present = not lid.is_active, slot.is_active
             publish_state("parcelbox/gw/lid", lid_open, {"open": int(lid_open)}, now)
             publish_state("parcelbox/gw/slot", present, {"present": int(present)}, now)
-            publish_state(
-                "parcelbox/gw/motion",
-                alarm,
-                {
-                    "ax": round(accel[0], 3), "ay": round(accel[1], 3), "az": round(accel[2], 3),
-                    "tilt_deg": round(tilt_deg(accel, baseline), 1), "alarm": int(alarm),
-                },
-                now,
-            )
-
-            events += [Slot(present), Lid(lid_open), Motion(alarm), Tick()]
+            events += [Slot(present), Lid(lid_open)]
+            if accel is not None:
+                alarm = is_alarm(accel, baseline, cfg)
+                publish_state(
+                    "parcelbox/gw/motion",
+                    alarm,
+                    {
+                        "ax": round(accel[0], 3), "ay": round(accel[1], 3), "az": round(accel[2], 3),
+                        "tilt_deg": round(tilt_deg(accel, baseline), 1), "alarm": int(alarm),
+                    },
+                    now,
+                )
+                events.append(Motion(alarm))
+            events.append(Tick())
             for event in events:
                 machine, actions = step(machine, event, now, cfg)
                 execute(actions)
