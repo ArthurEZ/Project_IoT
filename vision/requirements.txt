@@ -1,0 +1,4 @@
+easyocr>=1.7
+paho-mqtt>=2.0
+requests>=2.31
+pytest>=8
