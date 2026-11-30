@@ -20,18 +20,19 @@
 
   <rect x="45" y="110" width="320" height="230" rx="10" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="2"/>
   <text x="60" y="140" class="t">Sensor Node: ESP32</text>
-  <text x="60" y="170" class="s">KY-013 temperature (analog)</text>
-  <text x="60" y="195" class="s">HC-SR04 ultrasonic (fill level)</text>
-  <text x="60" y="220" class="s">Servo motor lock (actuator)</text>
-  <line x1="60" y1="240" x2="350" y2="240" stroke="#9bb8d8"/>
-  <text x="60" y="265" class="m">pub  node/env, node/fill,</text>
-  <text x="60" y="285" class="m">     node/lock</text>
+  <text x="60" y="165" class="s">KY-013 temperature (analog)</text>
+  <text x="60" y="187" class="s">HC-SR04 ultrasonic (fill level)</text>
+  <text x="60" y="209" class="s">KY-018 lid light (photoresistor)</text>
+  <text x="60" y="231" class="s">Servo motor lock (actuator)</text>
+  <line x1="60" y1="248" x2="350" y2="248" stroke="#9bb8d8"/>
+  <text x="60" y="270" class="m">pub  node/env, node/fill,</text>
+  <text x="60" y="290" class="m">     node/lid, node/lock</text>
   <text x="60" y="310" class="m">sub  cmd/lock</text>
 
   <rect x="45" y="380" width="320" height="380" rx="10" fill="#eaf7ee" stroke="#2f855a" stroke-width="2"/>
   <text x="60" y="410" class="t">Gateway: Raspberry Pi</text>
   <text x="60" y="440" class="s">MPU6050 tilt and lift (I2C)</text>
-  <text x="60" y="465" class="s">KY-025 lid reed switch</text>
+  <text x="60" y="465" class="s">Lid state from the ESP32 (KY-018)</text>
   <text x="60" y="490" class="s">KY-032 IR slot sensor</text>
   <text x="60" y="515" class="s">Camera</text>
   <text x="60" y="540" class="s">Lock state machine (decides</text>
@@ -41,7 +42,7 @@
   <text x="60" y="630" class="m">     gw/motion, gw/event,</text>
   <text x="60" y="650" class="m">     gw/snapshot, cmd/lock</text>
   <text x="60" y="680" class="m">sub  vision/result,</text>
-  <text x="60" y="700" class="m">     node/fill</text>
+  <text x="60" y="700" class="m">     node/fill, node/lid</text>
 
   <rect x="470" y="70" width="810" height="590" rx="14" fill="none" stroke="#a0aec0" stroke-dasharray="8 6"/>
   <text x="490" y="97" class="g">Server laptop (Docker + Python)</text>
@@ -53,7 +54,7 @@
 
   <rect x="930" y="110" width="320" height="80" rx="10" fill="#f7fafc" stroke="#4a5568" stroke-width="2"/>
   <text x="945" y="142" class="t">Telegraf</text>
-  <text x="945" y="170" class="s">stores the 8 reading topics</text>
+  <text x="945" y="170" class="s">stores the 9 reading topics</text>
 
   <rect x="930" y="230" width="320" height="80" rx="10" fill="#f7fafc" stroke="#4a5568" stroke-width="2"/>
   <text x="945" y="262" class="t">InfluxDB 2</text>
