@@ -559,7 +559,9 @@
         },
         "overrides": []
       },
-      "options": {}
+      "options": {
+        "showValue": "never"
+      }
     },
     {
       "id": 11,

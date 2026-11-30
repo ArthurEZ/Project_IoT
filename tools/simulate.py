@@ -5,6 +5,9 @@
 import argparse, json, math, random, time
 import paho.mqtt.client as mqtt
 
+STEP_SECONDS = 2
+STEPS_PER_DELIVERY = 30
+
 ap = argparse.ArgumentParser()
 ap.add_argument("--host", default="localhost")
 ap.add_argument("--seconds", type=float, default=0)
@@ -25,7 +28,7 @@ while not args.seconds or time.time() - start < args.seconds:
                                 "tilt_deg": round(tilt, 1), "alarm": int(tilt > 15)})
     if tilt > 15:
         pub("parcelbox/gw/event", {"event": "theft_alarm"})
-    phase = step % 30
+    phase = step % STEPS_PER_DELIVERY
     present, locked, lid = int(phase in (2, 3)), int(not (ok and 4 <= phase <= 8)), int(ok and phase in (6, 7))
     pub("parcelbox/gw/slot", {"present": present})
     pub("parcelbox/node/lock", {"locked": locked})
@@ -39,4 +42,4 @@ while not args.seconds or time.time() - start < args.seconds:
         pub("parcelbox/gw/event", {"event": "locked"})
         fill = min(fill + random.uniform(5, 15), 95) if fill < 90 else 5
     step += 1
-    time.sleep(2)
+    time.sleep(STEP_SECONDS)
