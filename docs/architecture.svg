@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="800" viewBox="0 0 1300 800" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" fill="#1a202c">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+    <style>
+      .t { font-size: 18px; font-weight: 700; }
+      .s { font-size: 15px; }
+      .m { font-size: 13px; font-family: "DejaVu Sans Mono", monospace; fill: #2d3748; white-space: pre; }
+      .g { font-size: 14px; fill: #4a5568; }
+      .n { font-size: 12px; fill: #4a5568; }
+      .w { stroke: #4a5568; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+  <rect width="1300" height="800" fill="#ffffff"/>
+  <text x="40" y="45" font-size="26" font-weight="700">Smart Parcel Box: system architecture</text>
+
+  <rect x="25" y="70" width="360" height="705" rx="14" fill="none" stroke="#a0aec0" stroke-dasharray="8 6"/>
+  <text x="45" y="97" class="g">In the box (Wi-Fi)</text>
+
+  <rect x="45" y="110" width="320" height="230" rx="10" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="60" y="140" class="t">Sensor Node: ESP32</text>
+  <text x="60" y="170" class="s">KY-013 temperature (analog)</text>
+  <text x="60" y="195" class="s">HC-SR04 ultrasonic (fill level)</text>
+  <text x="60" y="220" class="s">Servo motor lock (actuator)</text>
+  <line x1="60" y1="240" x2="350" y2="240" stroke="#9bb8d8"/>
+  <text x="60" y="265" class="m">pub  node/env, node/fill,</text>
+  <text x="60" y="285" class="m">     node/lock</text>
+  <text x="60" y="310" class="m">sub  cmd/lock</text>
+
+  <rect x="45" y="380" width="320" height="380" rx="10" fill="#eaf7ee" stroke="#2f855a" stroke-width="2"/>
+  <text x="60" y="410" class="t">Gateway: Raspberry Pi</text>
+  <text x="60" y="440" class="s">MPU6050 tilt and lift (I2C)</text>
+  <text x="60" y="465" class="s">KY-025 lid reed switch</text>
+  <text x="60" y="490" class="s">KY-032 IR slot sensor</text>
+  <text x="60" y="515" class="s">Camera</text>
+  <text x="60" y="540" class="s">Lock state machine (decides</text>
+  <text x="60" y="562" class="s">when to lock and unlock)</text>
+  <line x1="60" y1="585" x2="350" y2="585" stroke="#9fd3b0"/>
+  <text x="60" y="610" class="m">pub  gw/lid, gw/slot,</text>
+  <text x="60" y="630" class="m">     gw/motion, gw/event,</text>
+  <text x="60" y="650" class="m">     gw/snapshot, cmd/lock</text>
+  <text x="60" y="680" class="m">sub  vision/result,</text>
+  <text x="60" y="700" class="m">     node/fill</text>
+
+  <rect x="470" y="70" width="810" height="590" rx="14" fill="none" stroke="#a0aec0" stroke-dasharray="8 6"/>
+  <text x="490" y="97" class="g">Server laptop (Docker + Python)</text>
+
+  <rect x="520" y="360" width="260" height="120" rx="10" fill="#fff4e5" stroke="#c05621" stroke-width="2"/>
+  <text x="650" y="405" class="t" text-anchor="middle" font-size="20">MQTT broker</text>
+  <text x="650" y="435" class="s" text-anchor="middle">Mosquitto, port 1883</text>
+  <text x="650" y="460" class="n" text-anchor="middle">every part talks only through here</text>
+
+  <rect x="930" y="110" width="320" height="80" rx="10" fill="#f7fafc" stroke="#4a5568" stroke-width="2"/>
+  <text x="945" y="142" class="t">Telegraf</text>
+  <text x="945" y="170" class="s">stores the 8 reading topics</text>
+
+  <rect x="930" y="230" width="320" height="80" rx="10" fill="#f7fafc" stroke="#4a5568" stroke-width="2"/>
+  <text x="945" y="262" class="t">InfluxDB 2</text>
+  <text x="945" y="290" class="s">time-series database</text>
+
+  <rect x="930" y="350" width="320" height="80" rx="10" fill="#f7fafc" stroke="#4a5568" stroke-width="2"/>
+  <text x="945" y="382" class="t">Grafana</text>
+  <text x="945" y="410" class="s">dashboard, live and history</text>
+
+  <rect x="930" y="470" width="320" height="170" rx="10" fill="#fdf2f8" stroke="#b83280" stroke-width="2"/>
+  <text x="945" y="500" class="t">Vision service (Python)</text>
+  <text x="945" y="528" class="s">EasyOCR, Thai and English</text>
+  <text x="945" y="552" class="s">owner name match</text>
+  <line x1="945" y1="570" x2="1235" y2="570" stroke="#f0b5d4"/>
+  <text x="945" y="595" class="m">sub  gw/snapshot</text>
+  <text x="945" y="618" class="m">pub  vision/result</text>
+
+  <rect x="930" y="700" width="320" height="70" rx="22" fill="#f3e8ff" stroke="#6b46c1" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="945" y="730" class="t">Google Gemini API</text>
+  <text x="945" y="755" class="s">internet: caption, is it a parcel?</text>
+
+  <line x1="365" y1="225" x2="520" y2="390" class="w" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="400" y="290" class="n">MQTT</text>
+  <line x1="365" y1="560" x2="520" y2="450" class="w" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="400" y="535" class="n">MQTT</text>
+  <line x1="780" y1="385" x2="930" y2="155" class="w" marker-end="url(#a)"/>
+  <line x1="1090" y1="190" x2="1090" y2="230" class="w" marker-end="url(#a)"/>
+  <text x="1100" y="215" class="n">write</text>
+  <line x1="1090" y1="310" x2="1090" y2="350" class="w" marker-end="url(#a)"/>
+  <text x="1100" y="335" class="n">Flux query</text>
+  <line x1="780" y1="455" x2="930" y2="545" class="w" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="815" y="525" class="n">MQTT</text>
+  <line x1="1090" y1="640" x2="1090" y2="700" class="w" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="1100" y="675" class="n">HTTPS</text>
+</svg>
