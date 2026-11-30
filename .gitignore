@@ -1,0 +1,7 @@
+.env
+__pycache__/
+.venv/
+*.pyc
+vision/captures/
+eval/out/
+firmware/sensor_node/config.h
