@@ -25,7 +25,7 @@ def on_connect(client, userdata, flags, reason, props):
 
 if not pipeline.OWNER_KEYWORDS:
     print("warning: OWNER_KEYWORDS is empty, so no label will unlock the box")
-pipeline.reader()
+pipeline.load_ocr_model()
 c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 c.on_connect, c.on_message = on_connect, on_message
 c.connect(os.environ.get("MQTT_HOST", "localhost"), 1883)

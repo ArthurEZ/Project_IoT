@@ -14,7 +14,7 @@ def matches_owner(ocr_text: str, keywords=None) -> bool:
     return any(normalise(k) in text for k in (keywords or OWNER_KEYWORDS) if normalise(k))
 
 
-def reader():
+def load_ocr_model():
     global _reader
     if _reader is None:
         import easyocr  # slow import (PyTorch); only load when needed
@@ -23,7 +23,7 @@ def reader():
 
 
 def ocr(jpeg: bytes) -> str:
-    return " ".join(reader().readtext(jpeg, detail=0))
+    return " ".join(load_ocr_model().readtext(jpeg, detail=0))
 
 
 def gemini(jpeg: bytes) -> dict:
@@ -43,7 +43,7 @@ def gemini(jpeg: bytes) -> dict:
                           headers={"x-goog-api-key": key}, json=body, timeout=20)
         r.raise_for_status()
         return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
-    except Exception as e:
+    except (requests.RequestException, KeyError, IndexError, TypeError, ValueError) as e:
         print("gemini failed:", e)
         return {}
 

@@ -17,7 +17,7 @@ shutil.rmtree(args.out, ignore_errors=True)
 for d in ("success", "failure"):
     (args.out / d).mkdir(parents=True)
 
-pipeline.reader()
+pipeline.load_ocr_model()
 results, start = [], time.perf_counter()
 for row in rows:
     jpeg = (args.folder / row["file"]).read_bytes()
