@@ -1,7 +1,3 @@
-"""Shared vision pipeline: EasyOCR reads the label (rubric 7.1), Gemini captions the photo (rubric 7.2).
-
-Used by vision_service.py (live, over MQTT) and evaluate.py (offline test set).
-"""
 import base64, json, os, re, time
 
 OWNER_KEYWORDS = [k for k in os.environ.get("OWNER_KEYWORDS", "").split(",") if k.strip()]
@@ -14,7 +10,6 @@ def normalise(text: str) -> str:
 
 
 def matches_owner(ocr_text: str, keywords=None) -> bool:
-    """True when any owner keyword appears in the OCR text, ignoring case and spacing."""
     text = normalise(ocr_text)
     return any(normalise(k) in text for k in (keywords or OWNER_KEYWORDS) if normalise(k))
 
@@ -32,7 +27,6 @@ def ocr(jpeg: bytes) -> str:
 
 
 def gemini(jpeg: bytes) -> dict:
-    """Ask Gemini for a caption and whether the photo shows a parcel. Returns {} when unavailable."""
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return {}
@@ -49,7 +43,7 @@ def gemini(jpeg: bytes) -> dict:
                           headers={"x-goog-api-key": key}, json=body, timeout=20)
         r.raise_for_status()
         return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
-    except Exception as e:  # the lock must keep working without the AI service
+    except Exception as e:
         print("gemini failed:", e)
         return {}
 

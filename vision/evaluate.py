@@ -1,6 +1,4 @@
-"""Quantitative + qualitative evaluation (rubric 9.1 / 9.2).
-
-Put photos in a folder with labels.csv:   file,expected      (expected = 1 if addressed to the owner, else 0)
+"""Put photos in a folder with labels.csv:   file,expected      (expected = 1 if addressed to the owner, else 0)
     python vision/evaluate.py eval/images [--no-ai]
 Writes eval/out/report.md and copies photos into eval/out/success/ and eval/out/failure/.
 """
@@ -19,7 +17,7 @@ shutil.rmtree(args.out, ignore_errors=True)
 for d in ("success", "failure"):
     (args.out / d).mkdir(parents=True)
 
-pipeline.reader()  # model load time is not part of per-image latency
+pipeline.reader()
 results, start = [], time.perf_counter()
 for row in rows:
     jpeg = (args.folder / row["file"]).read_bytes()
