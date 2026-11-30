@@ -14,3 +14,10 @@
 #define UNLOCK_ANGLE 0
 // 0 or 1. Set 1 if pinching the KY-013 makes the temperature go down.
 #define KY013_FLIP 0
+// 0 = measure the KY-018 "lid closed" light level at boot (keep the box closed, like
+// the MPU6050 keep-still step). Or set the ADC count of your closed box (0..4095).
+#define LID_ADC_BASELINE 0
+// How far the KY-018 reading must move from the baseline before the lid counts as
+// open; it counts as closed again at half of this. Raise it if a bright room causes
+// false "lid open", lower it if opening the lid is not detected.
+#define LID_ADC_DELTA 600
